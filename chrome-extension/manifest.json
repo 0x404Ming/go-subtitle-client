@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "实时字幕浮窗",
+  "version": "2.0.1",
+  "description": "在页面底部显示沉浸式实时字幕，支持自定义字幕大小",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "http://192.168.3.36:9001/*"
+  ],
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["floating-subtitle.css"],
+      "run_at": "document_end"
+    }
+  ]
+}

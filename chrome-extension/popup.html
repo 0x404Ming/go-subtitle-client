@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>实时字幕</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🎬 实时字幕</h1>
+      <button id="settingsBtn" class="icon-btn" title="设置">⚙️</button>
+    </div>
+    
+    <div class="status" id="status">
+      <span class="status-dot"></span>
+      <span class="status-text">连接中...</span>
+    </div>
+
+    <div class="subtitle-display" id="subtitleDisplay">
+      <div class="subtitle-translated" id="subtitleTranslated">等待字幕...</div>
+      <div class="subtitle-original" id="subtitleOriginal"></div>
+    </div>
+
+    <div class="settings-panel" id="settingsPanel">
+      <div class="setting-item">
+        <label for="fontSize">字幕大小</label>
+        <input type="range" id="fontSize" min="12" max="36" value="18" step="1">
+        <span class="font-size-value" id="fontSizeValue">18px</span>
+      </div>
+      <div class="setting-item">
+        <label for="showOriginal">显示原文</label>
+        <input type="checkbox" id="showOriginal" checked>
+      </div>
+      <div class="setting-item">
+        <label for="autoHide">自动隐藏</label>
+        <input type="checkbox" id="autoHide">
+      </div>
+      <button id="closeSettings" class="btn-primary">完成</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
